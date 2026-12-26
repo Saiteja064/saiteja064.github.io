@@ -12,7 +12,7 @@
     const mobile = w <= 740;
     const contact = canvas.parentElement.id === 'contact';
     const front = canvas.parentElement.classList.contains('front');
-    const scale = Math.min(devicePixelRatio, 2, Math.sqrt(3500000/(w*h)));
+    const scale = Math.min(devicePixelRatio, mobile ? 1.2 : 1.5, Math.sqrt((mobile ? 900000 : 1800000)/(w*h)));
     canvas.width = Math.round(w * scale);
     canvas.height = Math.round(h * scale);
     ctx.scale(scale,scale);
@@ -35,7 +35,8 @@
     };
     function trace(fn) {
       ctx.beginPath();
-      for (let i=0; i<=240; i++) ctx.lineTo(i*w/240,fn(i/240));
+      const steps = mobile ? 100 : 156;
+      for (let i=0; i<=steps; i++) ctx.lineTo(i*w/steps,fn(i/steps));
     }
     function fill(fn,paint) {
       trace(fn);
@@ -45,6 +46,7 @@
     }
     function filaments(a,b,count,color,width,alpha) {
       ctx.strokeStyle=color;
+      count = Math.max(1,Math.round(count*(mobile?.62:.82)));
       for(let i=0;i<count;i++) {
         const t=i/count;
         trace(x=>mix(a(x),b(x),t));
@@ -112,11 +114,13 @@
       window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(()=>draw(canvas),150)});
       return;
     }
-    let first=true;
+    let lastW=0,lastH=0;
     new ResizeObserver(()=>{
-      if(first) {draw(canvas); first=false;return}
+      const w=canvas.clientWidth,h=canvas.clientHeight;
+      if(!lastW) {lastW=w;lastH=h;draw(canvas);return;}
+      if(Math.abs(w-lastW)<4 && Math.abs(h-lastH)<28) return;
       clearTimeout(timer);
-      timer=setTimeout(()=>draw(canvas),90);
+      timer=setTimeout(()=>{lastW=canvas.clientWidth;lastH=canvas.clientHeight;draw(canvas);},220);
     }).observe(canvas);
   };
   if (!('IntersectionObserver' in window)) return canvases.forEach(watch);

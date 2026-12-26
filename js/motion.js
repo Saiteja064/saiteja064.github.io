@@ -14,6 +14,8 @@
   let scrollRange = 1;
   let height = 0;
   let current;
+  let scrolledState;
+  const compact = matchMedia('(max-width: 920px), (pointer: coarse)');
   let frame = 0;
   let remeasure = true;
 
@@ -38,15 +40,16 @@
     frame = 0;
     const y = Math.max(0,scrollY);
     if (remeasure) measure(y);
-    header.classList.toggle('scrolled',y>12);
+    const scrolled = y>12;
+    if (scrolled !== scrolledState) { header.classList.toggle('scrolled',scrolled); scrolledState=scrolled; }
     progress.style.transform = 'scaleX('+(y >= scrollRange - 3 ? 1 : clamp(y/scrollRange))+')';
     let active = chapters[0];
     for (const chapter of chapters) {
       if (chapter.top <= y + height*.34 || y >= scrollRange-2) active = chapter;
       if (reduced.matches || chapter.top > y+height || chapter.top+chapter.height < y) continue;
       const t = clamp((y+height-chapter.top)/(height+chapter.height));
-      chapter.section.style.setProperty('--wash',(.9*Math.sin(t*Math.PI)).toFixed(3));
-      chapter.section.style.setProperty('--shift', ((.5-t)*78).toFixed(2)+'px');
+      // Only move composited art layers; never repaint chapter-wide gradients on scroll.
+      if (!compact.matches && (chapter.section.id==='about'||chapter.section.id==='contact')) chapter.section.style.setProperty('--shift', ((.5-t)*54).toFixed(1)+'px');
     }
     if (active !== current) {
       for (const {link} of chapters) {
@@ -58,13 +61,14 @@
     if (reduced.matches) return;
     if (y <= chapters[0].height) {
       const ratio = clamp(y/chapters[0].height);
-      hero.style.setProperty('--depth',(ratio*70).toFixed(2)+'px');
-      hero.style.setProperty('--rise',(-ratio*24).toFixed(2)+'px');
+      hero.style.setProperty('--depth',(ratio*(compact.matches?30:52)).toFixed(1)+'px');
+      hero.style.setProperty('--rise',(-ratio*(compact.matches?12:20)).toFixed(1)+'px');
     }
     for (const l of lines) {
       const amount = clamp((y+height*.8-l.top)/l.length);
-      if (l.amount !== amount) l.element.style.setProperty('--draw',amount.toFixed(3));
-      l.amount = amount;
+      const draw = amount.toFixed(3);
+      if (l.amount !== draw) l.element.style.setProperty('--draw',draw);
+      l.amount = draw;
     }
   }
   function schedule() {if (!frame) frame = requestAnimationFrame(render)}
@@ -73,7 +77,14 @@
   addEventListener('resize',resize);
   addEventListener('pageshow',resize);
   addEventListener('load',resize);
-  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(document.body);
+  if ('ResizeObserver' in window) {
+    let lastHeight=0,lastWidth=0,timer;
+    new ResizeObserver(([entry])=>{
+      const {width,height}=entry.contentRect;
+      if (Math.abs(height-lastHeight)<2 && Math.abs(width-lastWidth)<2) return;
+      lastHeight=height;lastWidth=width;clearTimeout(timer);timer=setTimeout(resize,80);
+    }).observe(document.body);
+  }
   document.querySelector('.experience-details').addEventListener('toggle',resize);
   document.fonts?.ready.then(resize);
   render();
