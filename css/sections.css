@@ -318,3 +318,147 @@ footer small {font-size: .9rem}
   .skill-grid .icon {padding:6px; border-radius:10px}
   .skill-grid h3 {min-height:37px; display:flex; align-items:center}
 }
+
+
+/* Liquid-glass finish: cool translucent layers, crisp highlights and readable ink. */
+:root {
+  --glass-surface: linear-gradient(146deg,rgba(255,255,255,.88) 0%,rgba(247,252,255,.63) 31%,rgba(228,244,250,.55) 76%,rgba(255,255,255,.8) 100%);
+  --glass-outline: rgba(255,255,255,.92);
+  --glass-shadow: 0 16px 38px rgba(41,79,114,.13),0 2px 8px rgba(37,78,111,.07),inset 0 1px 1px #fff,inset 0 -1px 1px rgba(97,148,174,.25);
+}
+.site-header {
+  background: linear-gradient(110deg,rgba(253,254,255,.79),rgba(223,239,249,.59),rgba(250,254,255,.82));
+  border-bottom:1px solid rgba(255,255,255,.94);
+  box-shadow:0 4px 26px rgba(49,84,123,.12),inset 0 -1px rgba(103,155,185,.18);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  backdrop-filter:blur(24px) saturate(160%);
+}
+.site-header.scrolled {
+  background:linear-gradient(110deg,rgba(250,253,255,.91),rgba(228,241,250,.82));
+  box-shadow:0 8px 35px rgba(44,79,112,.16),inset 0 -1px #fff;
+}
+.talk,.primary {
+  background:linear-gradient(145deg,#5d8eaa 0%,#335d7c 30%,#203e61 70%,#2e6074 100%);
+  border-color:rgba(255,255,255,.68);
+  box-shadow:0 8px 20px rgba(32,62,97,.26),inset 0 1px 1px rgba(255,255,255,.62),inset 0 -2px 4px rgba(7,29,48,.18);
+}
+.secondary,.status {
+  background:linear-gradient(152deg,rgba(255,255,255,.89),rgba(214,240,241,.46));
+  border-color:rgba(255,255,255,.94);
+  box-shadow:0 7px 20px rgba(55,101,123,.12),inset 0 1px 2px #fff,inset 0 -1px rgba(98,159,172,.26);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%);
+}
+.hero {
+  background:radial-gradient(ellipse at 78% 23%,#f9fdff 0%,transparent 40%),radial-gradient(ellipse at 82% 70%,#a9d3dc 0%,transparent 46%),linear-gradient(112deg,#fcfdff 4%,#eaf3fb 40%,#c1d8eb 77%,#9ebfd9 100%);
+}
+.disc {
+  background:linear-gradient(142deg,rgba(255,255,255,.89) 2%,rgba(207,236,248,.57) 39%,rgba(118,169,201,.76) 78%,rgba(248,253,255,.65));
+  border:1px solid rgba(255,255,255,.98);
+  box-shadow:inset 7px 8px 25px rgba(255,255,255,.9),inset -7px -8px 23px rgba(66,111,158,.22),0 21px 45px rgba(37,74,112,.16);
+  -webkit-backdrop-filter:blur(13px) saturate(135%);
+  backdrop-filter:blur(13px) saturate(135%);
+}
+.chapter {
+  background:radial-gradient(ellipse at 15% 32%,rgba(208,235,245,.9),transparent 55%),radial-gradient(ellipse at 90% 70%,rgba(204,224,245,.78),transparent 52%),linear-gradient(120deg,#f4faff,#eaf4fa 58%,#f8fcfe);
+}
+.chapter.shade {
+  background:radial-gradient(ellipse at 84% 25%,#c7dff2,transparent 59%),radial-gradient(ellipse at 12% 80%,#bcdfe6,transparent 45%),linear-gradient(125deg,#eef6fa,#d9e9f4 62%,#eff8fb);
+}
+.bio,.skill-grid li,.project,.experience-details,.school,.closing,dialog {
+  background:var(--glass-surface);
+  border:1px solid var(--glass-outline);
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(17px) saturate(136%);
+  backdrop-filter:blur(17px) saturate(136%);
+}
+.bio {
+  padding:clamp(23px,3vw,44px);
+  border-radius:27px;
+}
+.skill-grid li,.project {
+  --shine:rgba(255,255,255,.82);
+  border-radius:25px;
+  transition:translate .42s var(--ease),scale .42s var(--ease),box-shadow .42s,border-color .42s;
+}
+.skill-grid li {
+  background:radial-gradient(ellipse at 13% 4%,rgba(255,255,255,.94),transparent 58%),var(--glass-surface);
+}
+.skill-grid li::after,.project::after {
+  background:radial-gradient(ellipse 66% 65% at var(--px,50%) var(--py,50%),rgba(255,255,255,.75),transparent);
+  mix-blend-mode:soft-light;
+}
+.skill-grid .icon,.tags li,.project-body summary .icon {
+  background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(188,225,230,.56));
+  border:1px solid rgba(255,255,255,.86);
+  box-shadow:0 3px 10px rgba(51,92,119,.10),inset 0 1px 1px #fff;
+}
+.project .schematic {
+  background-image:linear-gradient(146deg,rgba(255,255,255,.24),transparent 45%,rgba(255,255,255,.15));
+}
+.experience-details {
+  border-radius:22px;
+  padding:0 clamp(16px,2.3vw,29px);
+}
+.school {
+  margin-left:var(--gap);
+  padding:clamp(16px,2vw,26px);
+  border-radius:21px;
+}
+.schools .grade {margin-left:clamp(10px,1.4vw,22px)}
+#contact {
+  background:radial-gradient(ellipse at 50% 45%,#effaff 0%,transparent 68%),linear-gradient(134deg,#c9e6ec,#dbe8f7 40%,#c0d9ed 84%);
+}
+.closing {
+  max-width:min(84.4%,1020px);
+  border-radius:clamp(24px,4vw,43px);
+  padding:clamp(30px,5vw,74px) clamp(18px,4.25vw,57px);
+}
+.contact-links a,.copy-email {
+  background:linear-gradient(148deg,rgba(255,255,255,.85),rgba(222,239,249,.61));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 5px 13px rgba(41,79,114,.10),inset 0 1px 1px white;
+  border-radius:100px;
+}
+.contact-links a {padding-inline:16px}
+.dialog-bar {
+  background:rgba(247,252,255,.91);
+  -webkit-backdrop-filter:blur(20px);
+  backdrop-filter:blur(20px);
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .skill-grid li:hover,.project:hover {
+    scale:1.023;
+    border-color:#fff;
+    box-shadow:0 24px 44px rgba(43,81,117,.22),inset 0 1px 2px #fff,inset 0 -1px rgba(64,144,167,.28);
+  }
+  .secondary:hover {background:rgba(255,255,255,.92)}
+}
+@media(max-width:920px) {
+  #navigation {
+    background:rgba(243,250,255,.95);
+    -webkit-backdrop-filter:blur(24px);
+    backdrop-filter:blur(24px);
+  }
+}
+@media(max-width:740px) {
+  .hero {
+    background:radial-gradient(ellipse at 85% 61%,#d1edf4,transparent 60%),linear-gradient(165deg,#fff 5%,#eaf4fb 41%,#b2d1e8 90%);
+  }
+  .bio,.skill-grid li,.project,.experience-details,.school,.closing {border-radius:20px}
+  .school {margin-left:0;padding:17px}
+  .schools .grade {margin-left:0}
+  .closing {max-width:var(--content)}
+  .contact-links {flex-wrap:wrap;justify-content:center;gap:10px}
+  .contact-links a {padding-inline:12px}
+  .closing .email-row {max-width:100%;gap:7px}
+  .closing .email {min-width:0;font-size:clamp(.8rem,3.9vw,1.2rem);overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce) {
+  .skill-grid li:hover,.project:hover {scale:none}
+}
+@media print {
+  .bio,.skill-grid li,.project,.experience-details,.school,.closing,dialog {
+    background:#fff!important;box-shadow:none!important;backdrop-filter:none!important;
+  }
+}
