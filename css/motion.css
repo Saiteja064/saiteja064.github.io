@@ -1,0 +1,133 @@
+@keyframes enter {
+  from {opacity:0; transform:translate3d(0,18px,0)}
+}
+@keyframes typeset {
+  from {opacity:.18; transform:translateY(116%) skewY(3deg)}
+  to {opacity:1; transform:none}
+}
+@keyframes arrive {
+  from {opacity:.42; transform:scale(.95) translateY(34px)}
+  to {opacity:1; transform:none}
+}
+@keyframes orbit-in {
+  from {opacity:0; transform:rotate(-26deg) scale(.8)}
+}
+@keyframes pulse {
+  0%,10% {opacity:.85; transform:scale(.6)}
+  80%,100% {opacity:0; transform:scale(1.45)}
+}
+@keyframes scroll-cue {
+  0%,18%,100% {transform:none;opacity:1}
+  58% {transform:translateY(8px);opacity:0}
+  59% {transform:translateY(-1px);opacity:0}
+}
+@keyframes glint {
+  from {opacity:.5; translate:0 0}
+  to {opacity:1;translate:65% -105%}
+}
+@keyframes orbit-turn {to {rotate:14deg}}
+@keyframes breathe {to {transform:scale(1.044,1.02) translate3d(-.8%,.6%,0)}}
+@keyframes sweep {to {transform:scale(1.03,1.04) translate3d(.65%,-.1%,0)}}
+@keyframes current {to {stroke-dashoffset:-152}}
+@keyframes heading {
+  from {clip-path:inset(0 0 100% 0); opacity:.2; transform:translateY(31px) skewY(1deg)}
+  to {clip-path:inset(-18%); opacity:1; transform:none}
+}
+@keyframes uncover {
+  from {opacity:.18; clip-path:inset(0 100% 0 0); transform:translateX(-12px)}
+  to {opacity:1; clip-path:inset(-2%); transform:none}
+}
+@keyframes expand {
+  from {opacity:.2; transform:translateY(var(--lift,0))}
+  to {opacity:1; transform:none}
+}
+@keyframes milestone {
+  from {opacity:0; transform:translateX(27px)}
+}
+@keyframes lift {
+  from {opacity:0; transform:perspective(1050px) translateY(48px) rotateX(-11deg) scale(.96)}
+}
+@keyframes spread {
+  from {opacity:.1; transform:perspective(1200px) translate3d(var(--from),40px,-70px) rotateY(var(--angle))}
+}
+@keyframes grid-zoom {from {transform:scale(1.12);opacity:.25}}
+@keyframes close-up {
+  from {opacity:0; transform:scale(.9) translateY(24px); letter-spacing:-.085em}
+}
+@keyframes dim {from {opacity:0}}
+@media(prefers-reduced-motion:no-preference) {
+  .arrival {animation:enter .75s var(--ease) var(--delay,0s) backwards}
+  .name-line>span {animation:typeset .94s cubic-bezier(.19,.81,.2,1) .04s backwards; transform-origin:left bottom}
+  .name-line:last-child>span {animation-delay:.17s}
+  .specialism {--delay:.31s}
+  .degree {--delay:.38s}
+  .actions .primary {--delay:.46s}
+  .actions .secondary {--delay:.55s}
+  .hero-foot {--delay:.68s}
+  .status>span::before {animation:pulse 3.5s ease-out infinite}
+  .mouse::before {animation:scroll-cue 2.8s ease 1.6s 3}
+  .art {transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg))}
+  .specular {animation:glint 8s ease-in-out infinite alternate}
+  .orbit {animation:orbit-turn 13s ease-in-out infinite alternate}
+  .orbit.fine {animation-direction:alternate-reverse;animation-duration:19s}
+  .halo {animation:orbit-in 1.32s var(--ease) backwards; translate:0 var(--depth,0px) -45px}
+  .photo {translate:0 calc(.44 * var(--depth,0px)) 16px}
+  .photo {animation:arrive 1.04s var(--ease) .04s backwards}
+  .rear {transform:translate3d(0,var(--depth,0px),0)}
+  .rear canvas {animation:breathe 11s ease-in-out infinite alternate}
+  .front {transform:translate3d(0,var(--rise,0px),0)}
+  .front canvas {animation:sweep 13s ease-in-out infinite alternate; transform-origin:70% 70%}
+  .hero .intro {translate:0 calc(.4 * var(--rise,0px))}
+  .hero-foot:focus-within,.arrival:focus-visible {animation:none}
+  .revealed {animation:enter .75s var(--ease) var(--wait,0s) backwards}
+  .revealed:focus-within {animation:none !important}
+  .chapter h2.revealed {animation-name:heading; animation-duration:.94s}
+  .bio.revealed {animation-name:uncover;animation-duration:.95s}
+  .stack-figure {translate:0 var(--shift,0px)}
+  .revealed .slab {animation:expand 1s var(--ease) .1s backwards}
+  .top-slab {--lift:65px}
+  .bottom-slab {--lift:-65px}
+  .employment .work-list li.revealed,.schools .milestone.revealed {animation-name:milestone}
+  .timeline::after {transition:transform .18s ease-out}
+  .experience-details[open]:not(.contracting) .details-body {animation:enter .42s var(--ease)}
+  .experience-details.contracting summary .icon {transform:none}
+  .skill-grid li.revealed {animation-name:lift; animation-duration:.86s}
+  .skill-grid li,.project {transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+  .project.revealed {--from:-5%; --angle:7deg; animation-name:spread; animation-duration:.94s}
+  .project.report {--from:5%; --angle:-7deg}
+  .schematic svg {translate:calc(.06 * var(--px,50%) - 3%) calc(.06 * var(--py,50%) - 3%)}
+  .signal {animation:current 3.9s linear infinite}
+  .terminals .core {transition:stroke-width .4s}
+  .project:hover .core {stroke-width:2.15}
+  .dialog-content .schematic svg {animation:grid-zoom .68s var(--ease)}
+  .dialog-content> :not(.schematic) {animation:enter .55s var(--ease) .1s backwards}
+  .offscreen :is(.signal,.aura,.specular,.orbit,canvas),.offscreen .status span::before,.offscreen .mouse::before {animation-play-state:paused}
+  #contact .landscape {translate:0 var(--shift,0px); animation:breathe 12s ease-in-out infinite alternate}
+  #contact h2.revealed {animation-name:close-up; animation-duration:1s}
+  dialog[open]::backdrop {animation:dim .35s ease both}
+  dialog.closing-study::backdrop {animation:dim .24s ease reverse both}
+  :is(a,button,summary) {transition-property:color,background-color,translate,scale,border-color,box-shadow; transition-duration:.32s; transition-timing-function:var(--ease)}
+  :is(a,button,summary):active {scale:.967; transition-duration:.11s}
+  .project summary:active {scale:none}
+  :is(a,button):focus-visible .icon {transform:scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {transition:none !important;animation:none !important}
+  .timeline::after {transform:none}
+  .button:hover,.project:hover,.skill-grid li:hover,.work-list li:hover {translate:none}
+  .project:hover .schematic svg,.skill-grid li:hover .icon {transform:none}
+}
+@media print {
+  .site-header,.hero-foot,.landscape,.actions,.copy-email,.to-top,.skip,.portrait {display:none !important}
+  html,body,section,article,li {color-scheme:light; background:white !important}
+  * {animation:none !important;opacity:1 !important;color:#182f4b !important;border-color:#a7b8ca !important}
+  .hero,.chapter,#contact {padding-block:26px}
+  .hero-layout,.about-layout,.project-grid {display:block; min-height:auto; padding:0}
+  .stack-figure {display:none}
+  .wrap {width:94%}
+  .skill-grid {grid-template-columns:repeat(2,1fr)}
+  .skill-grid li,.milestone,.project,.closing {break-inside:avoid}
+  .project {margin-bottom:1rem}
+  .schematic,summary {display:none}
+}
