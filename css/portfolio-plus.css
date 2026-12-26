@@ -1,0 +1,31 @@
+/* Progressive refinement: refined typography and visual hierarchy without continuous effects. */
+:root {--ink:#142d49;--text:#2c425c;--muted:#435c74}
+body {font-size:clamp(.98rem,1.08vw,1.08rem);line-height:1.7}
+h1 {font-weight:740;letter-spacing:-.065em}
+.specialism {font-weight:680;letter-spacing:-.035em}
+.hero-statement {max-width:31rem;margin-top:1rem;color:#385771;font-size:clamp(.93rem,1.15vw,1.12rem);line-height:1.6;font-weight:440}
+.hero .actions {margin-top:clamp(22px,2.1vw,32px)}
+.chapter-index {margin-bottom:12px;color:#126b67;font:500 .75rem/1.4 var(--mono);letter-spacing:.12em;display:flex;align-items:center;gap:10px}
+.chapter-index::before {content:'';width:22px;height:1px;background:#168982;flex:none}
+.chapter h2 {font-weight:730;letter-spacing:-.05em}
+.chapter h2 em {font-weight:480}
+.project h3,.skill-grid h3,.position h3 {font-weight:720;letter-spacing:-.035em}
+.hero .status {font-weight:650;letter-spacing:.015em}
+.primary {background:linear-gradient(130deg,#326180,#1d405f 57%,#122e4c);box-shadow:inset 0 1px 0 #fff4,0 8px 24px #25436230}
+.primary:hover {background:linear-gradient(130deg,#186e75,#21466c)}
+
+@media(min-width:741px) and (max-width:1050px){.hero-statement {max-width:43vw}}
+@media(max-width:740px){.hero-statement{text-align:center;max-width:86vw;margin-top:10px;font-size:.92rem}.hero .actions{margin-top:20px}.chapter-index{font-size:.68rem}}
+.project-lead {margin:-10px 0 24px;color:#37556e;font-size:.97rem}
+@media(max-width:740px){.project-lead{margin:0 0 20px}}
+
+/* Premium enamel icon badges: static gradients, no expensive blur filters. */
+.skill-grid li {--icon-top:#e0f3f2;--icon-bottom:#b4dcdf;--icon-ink:#145b61}
+.skill-grid li:nth-child(2n) {--icon-top:#e9f1ff;--icon-bottom:#c3d6f0;--icon-ink:#355881}
+.skill-grid li:nth-child(3n) {--icon-top:#fff4dc;--icon-bottom:#edd7af;--icon-ink:#795524}
+.skill-grid .icon {color:var(--icon-ink);background:linear-gradient(145deg,#fff 0%,var(--icon-top) 36%,var(--icon-bottom) 100%);border:1px solid #fff;box-shadow:inset 0 1px 1px #fff,inset 0 -1px 2px #20395726,0 7px 14px #294c6822;stroke-width:1.65;border-radius:15px}
+.talk {white-space:nowrap}
+.hero-foot .social a .icon,.contact-links a .icon {color:#21637b}
+@media(min-width:921px) and (max-width:1100px){#navigation{gap:clamp(12px,1.8vw,22px)}.talk{padding-inline:14px;font-size:.86rem}}
+@media(max-width:740px){.skill-grid .icon{border-radius:12px}}
+@media(max-width:380px){.site-header .brand{font-size:.94rem}.site-header .talk{font-size:.76rem;padding-inline:8px}.menu-toggle{width:34px}}
