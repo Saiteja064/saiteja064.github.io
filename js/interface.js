@@ -135,7 +135,7 @@
       const dx = (from.x + from.width/2 - target.x - target.width/2) * .52;
       const dy = (from.y + from.height/2 - target.y - target.height/2) * .5;
       animation = dialog.animate([
-        {opacity: .25, transform: 'translate('+dx+'px,'+dy+'px) scale(.78)'},
+        {opacity: 1, transform: 'translate('+dx+'px,'+dy+'px) scale(.78)'},
         {opacity: 1, transform: 'none'}
       ], {duration: 480, easing: 'cubic-bezier(.18,.82,.2,1)'});
     }
